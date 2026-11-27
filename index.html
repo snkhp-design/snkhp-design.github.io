@@ -91,7 +91,7 @@ a:hover{color:var(--accent)}
   scrollbar-width:thin;scrollbar-color:var(--ink-24) transparent}
 .stage::-webkit-scrollbar{width:8px}
 .stage::-webkit-scrollbar-track{background:transparent}
-.stage::-webkit-scrollbar-thumb{background:var(--ink-24);border-radius:4px}
+.stage::-webkit-scrollbar-thumb{background:var(--ink-24);border-radius:0}
 .stage::-webkit-scrollbar-thumb:hover{background:var(--ink-80)}
 .stage.scrollable{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}
 
@@ -108,7 +108,7 @@ a:hover{color:var(--accent)}
 .foot.edge{border-top-color:var(--edge)}
 .foot span{color:var(--ink-80)}
 .btn{
-  border:1px solid var(--ink-80);border-radius:8px;padding:12px;
+  border:1px solid var(--ink-80);border-radius:0;padding:12px;
   font-weight:500;line-height:16px;display:inline-flex;align-items:center;gap:8px;
 }
 .btn:hover{background:var(--accent);color:#E5E3DE;border-color:var(--accent)}
@@ -127,7 +127,7 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .figures{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:1px;background:var(--edge);border:1px solid var(--edge);margin:32px 0}
 .fig{background:var(--paper);background-image:var(--noise-content);background-size:480px 480px;padding:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
-.chip{border:1px solid var(--edge);border-radius:2px;padding:4px 10px;font-size:12px;line-height:16px;color:var(--ink-80);text-transform:lowercase;white-space:nowrap}
+.chip{border:1px solid var(--edge);border-radius:0;padding:4px 10px;font-size:12px;line-height:16px;color:var(--ink-80);text-transform:lowercase;white-space:nowrap}
 .casenav{display:flex;justify-content:space-between;gap:24px;margin:64px 0 0}
 .casenav-btn{background:none;padding:4px 0;text-align:left}
 .casenav-btn.next{text-align:right}
@@ -139,12 +139,12 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .figures .fig:last-child:nth-child(odd){grid-column:1 / -1}
 .fig b{display:block;font-family:var(--display);font-weight:400;font-size:44px;line-height:1;letter-spacing:.04em}
 .fig span{display:block;font-size:14px;color:var(--ink-80);margin-top:8px;line-height:20px}
-.cover{margin:0 0 40px;overflow:hidden;border-radius:8px}
-.scroller{margin:32px 0;height:360px;overflow:hidden;border-radius:8px;background:var(--slot);position:relative}
+.cover{margin:0 0 40px;overflow:hidden;border-radius:0}
+.scroller{margin:32px 0;height:360px;overflow:hidden;border-radius:0;background:var(--slot);position:relative}
 .scroller img{width:100%;display:block;animation:pageScroll 51s cubic-bezier(.45,0,.55,1) infinite}
 .scroller:hover img{animation-play-state:paused}
 .scroller figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;color:var(--ink-80);
-  background:var(--paper);padding:3px 8px;border-radius:4px}
+  background:var(--paper);padding:3px 8px;border-radius:0}
 @keyframes pageScroll{
   0%{transform:translateY(0)}
   66.7%{transform:translateY(calc(360px - 100%))}   /* 34s down */
@@ -156,10 +156,10 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .pull{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.04em;
   font-size:clamp(22px,2.5vw,30px);line-height:1.06;color:var(--ink);
   margin:72px 0 0;padding-left:20px;border-left:2px solid var(--ink)}
-.portrait img{width:100%;height:auto;display:block;border-radius:8px}
-.slot{background:var(--slot);aspect-ratio:16/10;margin:32px 0;border-radius:8px;display:flex;align-items:flex-end;padding:10px;font-size:12px;color:var(--ink-80)}
+.portrait img{width:100%;height:auto;display:block;border-radius:0}
+.slot{background:var(--slot);aspect-ratio:16/10;margin:32px 0;border-radius:0;display:flex;align-items:flex-end;padding:10px;font-size:12px;color:var(--ink-80)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.jump button{border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:12px;line-height:16px}
+.jump button{border:1px solid var(--edge);border-radius:0;padding:8px 10px;font-size:12px;line-height:16px}
 .jump button:hover{border-color:var(--ink)}
 .list button{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--edge)}
 .list button:last-child{border-bottom:none}
@@ -175,6 +175,42 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .list button.peer-hover .n{color:var(--accent)}
 .list .sub{padding-left:24px}
 
+.steps{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--edge);border:1px solid var(--edge);counter-reset:none}
+article .steps li{margin:0;padding:14px;background:var(--paper);background-image:var(--noise-content);background-size:480px 480px;color:var(--ink-80)}
+article .steps li::before{content:none}
+.steps .n{display:block;font-size:12px;color:var(--ink-80)}
+.steps b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:24px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin:8px 0}
+.steps span:last-child{display:block;font-size:12px;line-height:16px}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.proto-link{display:block;position:relative;border-radius:0;margin:0 0 16px}
+.proto-link .cover{margin:0}
+/* frame drawn inside the image: an outer shadow would be clipped by the scrolling panel */
+.proto-link::after{content:"";position:absolute;inset:0;border-radius:0;box-shadow:inset 0 0 0 2px var(--accent);opacity:0;transition:opacity .2s ease;pointer-events:none}
+.proto-link .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  background:var(--paper);color:var(--ink);opacity:0;transition:opacity .2s ease,background .15s ease,color .15s ease,border-color .15s ease}
+.proto-link:hover::after,.proto-link:focus-visible::after{opacity:1}
+.proto-link:hover .btn,.proto-link:focus-visible .btn{opacity:1;background:var(--accent);color:#E5E3DE;border-color:var(--accent)}
+@media (hover:none){.proto-link .btn{opacity:1}}
+
+article h2.with-icon{display:flex;align-items:center;gap:10px}
+article h2.with-icon svg{flex:none;display:block}
+article .hint{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--edge);padding:12px;
+  font-size:12px;line-height:16px;color:var(--ink);max-width:none}
+article .hint svg{flex:none;display:block}
+
+/* ── prototype layer over the map ───────────── */
+/* slides out from under the content panel on the right, and back under it on close */
+.proto{position:absolute;inset:0;z-index:10;background:#E5E3DE;visibility:hidden;cursor:auto;
+  transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.61,.36,1),visibility 0s linear .6s}
+.proto.on{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.proto iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* sits on the same line as the menu: same top padding (40px), same type and hover */
+.proto-close{position:absolute;top:40px;right:40px;z-index:2;font-weight:500;line-height:16px;padding:4px 0;
+  color:#1B1C16;transition:color .15s ease}
+.proto-close::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);opacity:0;transition:opacity .15s ease}
+.proto-close:hover{color:var(--accent)}
+.proto-close:hover::after{opacity:1}
+
 /* ── map (right) ────────────────────────────── */
 .map{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;
   background:var(--stage);background-image:var(--noise-map);background-size:480px 480px;
@@ -187,7 +223,7 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .card{
   position:absolute;display:flex;flex-direction:column;gap:8px;align-items:flex-start;
   background:var(--paper);background-image:var(--noise-map);background-size:480px 480px;
-  border-radius:8px;padding:16px;overflow:hidden;text-align:left;
+  border-radius:0;padding:16px;overflow:hidden;text-align:left;
   touch-action:none;will-change:transform;
   transition:transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .2s ease,background .3s ease;
 }
@@ -197,7 +233,7 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
 .card .row{display:flex;justify-content:space-between;width:100%;font-size:20px;line-height:normal;color:var(--ink-80);white-space:nowrap;gap:12px}
 .card .row .tag{overflow:hidden;text-overflow:ellipsis}
 .card .title{font-family:var(--display);font-weight:400;font-size:40px;line-height:40px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);width:100%}
-.card .img{background:var(--slot);height:334px;width:100%;overflow:hidden;border-radius:2px}
+.card .img{background:var(--slot);height:334px;width:100%;overflow:hidden;border-radius:0}
 .card .img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .card .img[style] img{object-position:50% 50%}
 .card[data-variant="alt"] .img{background:var(--slot-alt)}
@@ -247,6 +283,9 @@ article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left
     <canvas id="field"></canvas>
     <div id="world"></div>
     <button class="reset" id="z-fit" aria-label="Reset the map"></button>
+    <div class="proto" id="proto" aria-hidden="true">
+      <button class="proto-close" id="proto-close" aria-label="Close the prototype">close</button>
+    </div>
   </div>
 </div>
 
@@ -297,6 +336,9 @@ const COVER_MEGADISK = "assets/megadisk.webp";
 const COVER_TRIPMENT = "assets/tripment.webp";
 const COVER_KALDA = "assets/kalda.webp";
 const COVER_REFERRAL = "assets/referral.webp";
+const COVER_REFERRAL_WAIT = "assets/referral-wait.webp";
+const PROTO_SRC = "assets/referral-prototype.html";
+const PROTO_PREVIEW = "assets/referral-prototype.webp";
 const COVER_PORTAL = "assets/merchant-portal.webp";
 const COVER_AGENT = "assets/agent-app.webp";
 const COVER_INHOUSE = "assets/inhouse.webp";
@@ -322,7 +364,7 @@ const CASE_SKILLS = {
   inhouse:["Low-code (Retool, Appsmith)","0→1 Design","Internal Tools","Design Systems","Cross-functional Collaboration"],
   agent:["Field Research","Behavioral Design","Gamification","Mobile Design","Fintech"],
   portal:["Onboarding Design","Compliance / KYC Flows","Fintech","Design Systems","Low-code to Native Migration"],
-  referral:["User Research","Usability Testing","Behavioral Design","Prototyping","Fintech"],
+  referral:["User Research","Usability Testing","Behavioral Design","Service Design","Design Systems","Prototyping"],
   kalda:["Accessibility","Wellbeing UX","Responsive Design","Visual Design"],
   talentum:["Multi-role Design","Design Systems (Theming)","Web3","Gamification","Responsive Design"],
   tripment:["Healthcare UX","Marketplace Design","Design Systems","Search & Navigation"],
@@ -374,14 +416,14 @@ const PAGES = {
     <h2>Salmon Agents Hiring</h2>
     <p>Salmon recruits agents by the hundred every month. I designed the funnel that carries them: the public application page, the recruiting and onboarding forms, the vacancy list with its filters, and the rework of hiring requests. Applications that used to sit in a spreadsheet became structured records feeding the workforce planner.</p>
     <h2>Across all of them</h2>
-    <p>The same work ran underneath all of them. I organised large volumes of interconnected data into interfaces people can read at a glance, built the navigation through them, and held one design system consistent across every project. I ran design reviews, tested with the people using these tools daily, and kept proposing changes that cut clicks out of back-office routine.</p>
+    <p>The same work ran underneath all of them. I organized large volumes of interconnected data into interfaces people can read at a glance, built the navigation through them, and held one design system consistent across every project. I ran design reviews, tested with the people using these tools daily, and kept proposing changes that cut clicks out of back-office routine.</p>
     <h2>Picking the tool</h2>
     <p>The Sales Network Portal started on Appsmith. Once the platform's limits began holding the build back, I pushed to move it to Retool and helped argue the case. The switch cost less and shipped faster.</p>`,
 
   agent:`
     <h1>Salmon Agent App</h1>
     <p class="meta">Salmon Group Ltd · 2024–2026 · Philippines</p>
-    <p class="lead">The app existed as an MVP before I arrived. It was one of the few channels the bank had into its agents' daily work, and as the business grew it became clear how little was travelling through it.</p>
+    <p class="lead">The app existed as an MVP before I arrived. It was one of the few channels the bank had into its agents' daily work, and as the business grew it became clear how little was traveling through it.</p>
     ${cover(COVER_AGENT,"1080/800")}
     <h2>Problem</h2>
     <p>Some agents sold nothing at all. Many worked inefficiently, and few of them used the referral program that pairs them with in-store sellers. The agent network team raised it and asked for a way through, and I took it from there.</p>
@@ -389,7 +431,7 @@ const PAGES = {
     <p>I went into the field and talked to agents, and to the sellers who recommend Salmon credit to their own customers. Three things came back. An agent had no idea what a single issued loan would earn them, because the app never showed it. Reaching a seller across a large mall was awkward enough that calls went unanswered. And an agent could only learn their own sales figures from their manager, one conversation at a time, out of a spreadsheet they never saw.</p>
     <h2>Solution</h2>
     <p>I designed a section that lays the incentive system out in full: how the tiers work, what moving up multiplies, what has already been earned, and how much money to expect at the end of the month. The accrual history replaced the manager's spreadsheet, and sales figures became something an agent could open rather than ask for. I shipped it in stages, motivation first and detailed statistics after, and ran a focus group on the statistics screens before they went out.</p>
-    <p>Alongside it I designed the training section together with the learning team. They wrote the programme, a short course on working with customers and on earning more, and my part was getting it into an interface agents would work through on their own. That took repetitive one-to-one teaching off the territory sales heads, who until then trained every agent personally.</p>
+    <p>Alongside it I designed the training section together with the learning team. They wrote the program, a short course on working with customers and on earning more, and my part was getting it into an interface agents would work through on their own. That took repetitive one-to-one teaching off the territory sales heads, who until then trained every agent personally.</p>
     <p>I also designed a leaderboard ranking agents by loans issued. Team and competitive dynamics sit close to how people work in the Philippines, and the leaderboard leaned on that rather than on individual targets alone.</p>
     <h2>Impact</h2>
     <div class="figures">
@@ -440,29 +482,42 @@ const PAGES = {
     <p class="meta">Salmon Group Ltd · 2024–2026 · Philippines</p>
     <p class="lead">Sellers in partner stores refer their own customers to Salmon credit and earn for it. I owned the design of the product they use, from the raw MVP I inherited to a native web app.</p>
     ${cover(COVER_REFERRAL,"1080/800")}
-    <h2>What I owned</h2>
-    <p>I designed and launched several features from scratch: a leaderboard, nudge mechanics, and the flow for withdrawing what a seller has earned, shaped to fit the payout policies of the companies that employ them. I rebuilt the whole interface on the new design system, added a run of smaller features, and wrote the copy.</p>
-    <p>Around that ran a constant loop with the product manager, the developers, a QA engineer and the researchers, and with the sellers themselves in the malls where the programme operates. We tested hypotheses continuously, and some of them died in surveys before they ever reached development. I built concepts for how the product could scale, ran research, and prototyped.</p>
     <div class="figures">
-      <div class="fig"><b>30%</b><span>first-week activation, against 13% before clearer reward tracking and a simpler payout flow</span></div>
+      <div class="fig"><b>13 → 30%</b><span>first-week activation of new sellers over 3 months</span></div>
+      <div class="fig"><b>~25,000</b><span>sellers and other store staff in the program</span></div>
     </div>
-    <h2>The hard part: calling an agent</h2>
+    <h2>Who uses it</h2>
+    <p>The program has four sides, and I designed for each of them.</p>
+    <ul>
+      <li>Sellers and other store staff refer customers and earn bonuses through a web app.</li>
+      <li>Customers reach Salmon through a landing page I designed for them.</li>
+      <li>Salmon agents handle referrals in their own app, where I designed calls from sellers, contact with the customer and the application form.</li>
+      <li>Territory managers recruited and managed sellers in a separate web app built on Bubble. Self-registration with KYC later took that load off them.</li>
+    </ul>
+    <h2>Making the money legible</h2>
+    <p>Most of the work came down to making the money legible: what a seller has earned, what is still processing, and how to get it out. I designed and launched a leaderboard, nudges between teammates, and the withdrawal flow, shaped to each employer's payout policy.</p>
+    <p>The work ran in a loop with the product manager, developers, QA, researchers and sellers in the malls. Seller surveys killed some hypotheses before they reached development. Over 3 months, first-week activation of new sellers grew from 13% to 30%. Design was one part of that, alongside first-loan bonuses and triggered messages; its share was not measured separately.</p>
+    <p>Try the seller's app, rebuilt in code from the production mockups.</p>
+    <a class="proto-link" href="${PROTO_SRC}" target="_blank" rel="noopener" data-proto aria-label="Open the prototype"><figure class="cover" style="aspect-ratio:1080/843"><img src="${PROTO_PREVIEW}" alt="Referral app prototype: the seller's home screen next to a panel of seller profiles and features" loading="lazy" decoding="async"></figure><span class="btn">open the prototype</span></a>
+    <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M8.50077 2.25C11.1241 2.25 13.2508 4.37665 13.2508 7C13.2508 7.81407 13.0452 8.58031 12.6844 9.25H16.9783C17.4357 9.24992 17.7142 9.07799 17.9021 8.82324C18.1116 8.53894 18.2508 8.08699 18.2508 7.5C18.2508 7.19668 18.4334 6.92274 18.7137 6.80664C18.9939 6.6906 19.3166 6.75528 19.531 6.96973C21.4016 8.84028 22.202 10.8548 22.531 12.4072C22.6951 13.1814 22.7425 13.8406 22.7478 14.3115C22.7505 14.5473 22.743 14.7372 22.7342 14.8711C22.7297 14.9379 22.7243 14.991 22.7205 15.0293C22.7196 15.0383 22.7184 15.0464 22.7176 15.0537C22.6998 17.0602 21.6863 18.759 19.9705 19.9316C18.257 21.1026 15.8541 21.75 13.0008 21.75H8.99198C5.54416 21.75 2.75077 18.9506 2.75077 15.5C2.75077 13.443 3.74412 11.62 5.2742 10.4814C5.03141 10.2563 4.8114 10.0075 4.61991 9.73633C3.70061 9.67402 2.9572 9.40254 2.39334 8.96973C1.74609 8.4728 1.3907 7.8039 1.26444 7.13965C1.19673 6.78262 1.39455 6.42819 1.73416 6.29883L4.01639 5.42871C4.66501 3.57781 6.4273 2.25003 8.50077 2.25ZM8.50077 3.75C7.10193 3.75003 5.90953 4.63497 5.45194 5.87598L5.83182 6.42969C6.36977 7.21274 6.39752 8.21625 5.95096 9.01465C6.22957 9.36667 6.57924 9.65997 6.9783 9.87207C7.22828 10.0049 7.38267 10.2678 7.37674 10.5508C7.37071 10.8335 7.20597 11.0887 6.95096 11.2109C5.35319 11.9759 4.25077 13.6095 4.25077 15.5C4.25077 18.1245 6.37498 20.25 8.99198 20.25H13.0008C15.6472 20.25 17.7289 19.6473 19.1248 18.6934C20.503 17.7514 21.2195 16.47 21.2195 15C21.2195 14.9673 21.2221 14.9347 21.2264 14.9023C21.2268 14.8985 21.2272 14.8899 21.2283 14.8789C21.2305 14.8569 21.2338 14.8206 21.2371 14.7715C21.2436 14.673 21.25 14.5227 21.2478 14.3291C21.2434 13.9407 21.2048 13.3809 21.0642 12.7178C20.8471 11.6933 20.3857 10.4224 19.4324 9.14355C19.3446 9.34437 19.24 9.53661 19.1101 9.71289C18.6314 10.3625 17.8987 10.7499 16.9783 10.75H11.1463C10.8347 10.7498 10.5554 10.557 10.4451 10.2656C10.3348 9.97395 10.4164 9.64387 10.6502 9.4375C11.3261 8.84089 11.7508 7.97057 11.7508 7C11.7508 5.20507 10.2957 3.75 8.50077 3.75ZM17.5017 12.25C17.9157 12.2502 18.2517 12.5859 18.2517 13C18.2517 14.3857 17.403 15.8154 16.3601 16.8584C15.3172 17.9013 13.8874 18.7498 12.5017 18.75H11.0017C9.20682 18.75 7.75174 17.2949 7.75174 15.5C7.75174 13.7051 9.20682 12.25 11.0017 12.25H17.5017ZM11.0017 13.75C10.0352 13.75 9.25174 14.5335 9.25174 15.5C9.25174 16.4665 10.0352 17.25 11.0017 17.25H12.5017C13.325 17.2498 14.395 16.7024 15.2996 15.7979C15.9477 15.1497 16.4115 14.4163 16.6228 13.75H11.0017ZM2.97538 7.43066C3.06195 7.55666 3.17033 7.67577 3.30643 7.78027C3.58645 7.99522 4.01761 8.18098 4.66483 8.2334C4.81135 7.932 4.79363 7.56771 4.59549 7.2793L4.34159 6.91016L2.97538 7.43066ZM8.25174 5.25C8.80382 5.25024 9.25174 5.69786 9.25174 6.25C9.25174 6.80213 8.80382 7.24976 8.25174 7.25C7.69946 7.25 7.25174 6.80228 7.25174 6.25C7.25174 5.69772 7.69946 5.25 8.25174 5.25Z"/></svg><span>All data in the prototype is fictional. It is a portfolio piece and not a Salmon production build.</span></p>
+    <h2 class="with-icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C17.2993 2.25 21.75 6.0869 21.75 11C21.75 13.6262 20.4635 15.9626 18.4648 17.5518C18.376 17.6224 18.3102 17.6748 18.2637 17.7119C18.2406 17.7304 18.2228 17.7445 18.21 17.7549C18.2 17.7629 18.1934 17.7686 18.1934 17.7686C17.9941 17.9369 17.9017 18.0601 17.8496 18.168C17.7976 18.2758 17.7588 18.4247 17.751 18.6855C17.7505 18.7012 17.75 18.7427 17.75 18.8662C17.75 18.9809 17.7502 19.0674 17.7461 19.1445C17.6721 20.5496 16.5496 21.6721 15.1445 21.7461C14.789 21.7645 14.5 21.4614 14.5 21.1054V19C14.5 18.5858 14.1642 18.25 13.75 18.25C13.3358 18.25 13 18.5858 13 19V21C13 21.4142 12.6642 21.75 12.25 21.75H11.75C11.3358 21.75 11 21.4142 11 21V19C11 18.5858 10.6642 18.25 10.25 18.25C9.83579 18.25 9.5 18.5858 9.5 19V21.1054C9.5 21.4614 9.21097 21.7645 8.85547 21.7461C7.45039 21.6721 6.32787 20.5496 6.25391 19.1445C6.24985 19.0674 6.25 18.9809 6.25 18.8662C6.25 18.7426 6.24948 18.7012 6.24902 18.6855C6.24118 18.4247 6.20243 18.2758 6.15039 18.168C6.09834 18.0601 6.00588 17.9369 5.80664 17.7686C5.80506 17.7672 5.79993 17.7628 5.79004 17.7549C5.77721 17.7445 5.75942 17.7304 5.73633 17.7119C5.68978 17.6748 5.624 17.6224 5.53516 17.5518C3.53656 15.9626 2.25 13.6262 2.25 11C2.25 6.0869 6.70071 2.25 12 2.25ZM12 13.25C11.7513 13.25 11.5215 13.3731 11.3828 13.5742L11.3291 13.665L10.8291 14.665C10.7131 14.8974 10.7257 15.1735 10.8623 15.3945C10.999 15.6155 11.2402 15.75 11.5 15.75H12.5C12.7598 15.75 13.001 15.6155 13.1377 15.3945C13.2743 15.1735 13.2869 14.8974 13.1709 14.665L12.6709 13.665C12.5439 13.411 12.2841 13.25 12 13.25ZM8 9.25C7.0335 9.25 6.25 10.0335 6.25 11C6.25 11.9665 7.0335 12.75 8 12.75C8.9665 12.75 9.75 11.9665 9.75 11C9.75 10.0335 8.9665 9.25 8 9.25ZM16 9.25C15.0335 9.25 14.25 10.0335 14.25 11C14.25 11.9665 15.0335 12.75 16 12.75C16.9665 12.75 17.75 11.9665 17.75 11C17.75 10.0335 16.9665 9.25 16 9.25Z"/></svg>The hard part: calling an agent</h2>
     <p>A customer is standing in the shop, ready to buy. To turn that into a credit application, the seller needs a Salmon agent at the counter. So the seller goes looking for one across a mall the size of a small town, does not find them, or waits too long. The customer leaves.</p>
-    <p>The scale showed in the numbers: around 20,000 referrals a week were producing roughly 100 agent calls. The business was losing customers who had already said yes.</p>
-    <h2>Process</h2>
-    <p>I mapped customer journeys for all three sides — the customer, the seller and the agent — and looked for where their paths actually cross rather than where the funnel said they should. Then I built clickable prototypes of a new way through, and together with the product manager we put two versions in front of real users.</p>
-    <h2>Solution</h2>
-    <p>The seller stops hunting for anyone. I designed a landing page where the customer chooses the product themselves and reaches an agent on the spot through telephony. The seller's only job is to show a QR code, generated in the referral portal and printed to sit somewhere visible, or to send the link with their own referral code attached. That second option widened the channel quietly: a referral no longer has to happen inside the shop.</p>
-    <p>Waiting was the other half of the problem. Instead of leaving the customer with nothing to do, the landing page holds their attention while the agent is on the way.</p>
-    <p>The fix reached into the agent app too. I redesigned how requests from new customers arrive there, so an agent sees where to go, how long the customer has already been waiting, and can contact them directly.</p>
-    <h2>Impact</h2>
+    <p>This cost real loans: customers ready to borrow walked away before an agent came, or the seller had no way to find one.</p>
+    <p>I mapped the journeys of the customer, the seller and the agent, and looked for where their paths actually cross. Then I built clickable prototypes of a new way through, and together with the product manager we tested two ways into it with 308 shoppers: a QR code at the checkout and a link in a social post.</p>
+    <p>In the new flow the seller stops hunting. The customer opens a landing page, picks a product and reaches an agent through telephony. The seller only shows a printed QR code or sends a link with their referral code, so a referral no longer has to happen inside the shop.</p>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Seller</b><span>Shows a printed QR code, or sends a link with their referral code.</span></li>
+      <li><span class="n">02</span><b>Customer</b><span>Picks a product. In the shop, an agent calls them; from a link, they carry on in the app.</span></li>
+      <li><span class="n">03</span><b>Agent</b><span>Sees where to go, how long the customer has waited, and can reach them directly.</span></li>
+    </ol>
+    <p>While the customer waits, the screen shows the progress of the call and a button to phone the agent, with Salmon product promos underneath. Small games to fill the wait were in the plan.</p>
+    ${cover(COVER_REFERRAL_WAIT,"1080/800")}
     <div class="figures">
-      <div class="fig"><b>308</b><span>people tested on two prototypes before either was built</span></div>
-      <div class="fig"><b>83 vs 51%</b><span>completion — the version we shipped against the alternative</span></div>
+      <div class="fig"><b>83 vs 51%</b><span>completion from a link in a social post against a QR code at the checkout</span></div>
     </div>
-    <p>I left Salmon before the numbers after launch came in, so the honest result here is the test itself rather than a claim about what happened next.</p>
+    <p>Both ways in led to the same flow, and the last screen made the difference. The QR version ended on a passive "agent is calling" screen, the link version on a clear next step in the app. The team read the result as a go: launch, then measure and improve. I left Salmon before the new flow went live, so the result here is the test itself.</p>
     <h2>Moving the portal to native web</h2>
-    <p>The referral portal began on Bubble, a low-code platform that capped how far the product could scale. Once the team had grown into a real product team, we moved it to native web. I owned the design side of the move and the adaptation that came with it, and ran the final review. Sellers can now keep the web app on their desktop, and new features ship at the team's pace instead of the platform's.</p>`,
+    <p>The portal began on Bubble, a low-code platform that capped how far it could scale. I owned the design side of moving it to native web on React components and ran the final review. Sellers can now add the app to their phone's home screen, a step I made easier to find. The interface sits on the Salmon design system; I contributed to it from the start.</p>`,
 
   kalda:`
     <h1>Kalda App</h1>
@@ -470,9 +525,9 @@ const PAGES = {
     <p class="lead">Kalda is a mental health support app for LGBTQ+ people, built by a small startup with values it actually holds to. This was a side project: interface and experience work rather than product ownership.</p>
     ${cover(COVER_KALDA,"1080/800")}
     <h2>Problem</h2>
-    <p>The existing interface was very bright, and the colour and contrast choices made parts of it hard to read. In an app people open when they need support, legibility stops being a cosmetic question. The experience had gaps of its own: states and screens that had never been drawn, so the flow came apart wherever the happy path ended.</p>
+    <p>The existing interface was very bright, and the color and contrast choices made parts of it hard to read. In an app people open when they need support, legibility stops being a cosmetic question. The experience had gaps of its own: states and screens that had never been drawn, so the flow came apart wherever the happy path ended.</p>
     <h2>What I did</h2>
-    <p>I rebuilt the interface as a clean, readable redesign, with accessibility driving the colour and contrast decisions rather than being checked at the end.</p>
+    <p>I rebuilt the interface as a clean, readable redesign, with accessibility driving the color and contrast decisions rather than being checked at the end.</p>
     <p>I filled the gaps in the experience, drawing the missing states and screens and assembling them into a flow that holds together from one end to the other.</p>
     <p>I wrote the responsive rules for the developer, so the app holds up on tablets and not only on phones.</p>
 `,
@@ -484,7 +539,7 @@ const PAGES = {
     ${cover(COVER_TALENTUM,"1080/800")}
     <div class="figures">
       <div class="fig"><b>5</b><span>roles, each with its own permissions, settings and interface</span></div>
-      <div class="fig"><b>8</b><span>colour schemes, every component tokenised in Figma</span></div>
+      <div class="fig"><b>8</b><span>color schemes, every component tokenized in Figma</span></div>
       <div class="fig"><b>60+</b><span>web3 projects running on the platform</span></div>
       <div class="fig"><b>300K+</b><span>contributors across those projects</span></div>
     </div>
@@ -494,11 +549,11 @@ const PAGES = {
     <h2>Process</h2>
     <p>I worked through the competing platforms in the space, learned the blockchain mechanics sitting under the reward layer, and spent time on what makes someone keep contributing to a community instead of completing one bounty and disappearing. That last question shaped more of the product than any feature request did.</p>
     <h2>What I designed</h2>
-    <p><b>Five roles, one system.</b> Platform super-admins, project owners, project admins, project managers and contributors, each with their own permissions, settings and interface. I designed all of them, along with the structure underneath that keeps them recognisable as one product.</p>
+    <p><b>Five roles, one system.</b> Platform super-admins, project owners, project admins, project managers and contributors, each with their own permissions, settings and interface. I designed all of them, along with the structure underneath that keeps them recognizable as one product.</p>
     <p><b>Quests and tasks.</b> The creation flows a project uses to define what contributors do, and the dashboards and tables that show what came of it.</p>
     <p><b>Rewards, the marketplace and an in-platform wallet,</b> where a contributor tracks what they have earned and spends it.</p>
     <p><b>Engagement and retention mechanics:</b> leaderboards, streaks, loot boxes and others. For contributors these carry the product. They are the reason someone comes back tomorrow rather than finishing a task and leaving.</p>
-    <p><b>White-labelling.</b> Later the platform let each project wear its own identity. I built around 8 colour schemes and tokenised every component so a theme switches instantly and without anything breaking visually, then handed the token structure to engineering.</p>
+    <p><b>White-labeling.</b> Later the platform let each project wear its own identity. I built around 8 color schemes and tokenized every component so a theme switches instantly and without anything breaking visually, then handed the token structure to engineering.</p>
     <p><b>The responsive version.</b> The platform launched desktop-first. I designed the mobile layouts afterwards, so contributors were no longer tied to a desk to do the work.</p>
     <h2>Where it landed</h2>
     <p>A platform that multiple web3 projects could run their own communities on, each looking like itself. The project is on pause now, and no performance numbers from this work are mine to publish.</p>`,
@@ -513,9 +568,9 @@ const PAGES = {
     <p>Tripment works against that: it partners with clinics and doctors, fixes a clear price per service, and helps people find affordable care near them, insured or not. My job was to make that promise legible on screen.</p>
     <h2>What I designed</h2>
     <p>The homepage, across every viewport we supported. I opened the service up so that each key section was reachable from the front page, pulled the design back into consistency, reused the components the design system already had, built the ones it lacked, and accounted for every state each of them could be in.</p>
-    <p>Search as a flow, both inside a section and across the whole site. Authorisation and registration: forms and layout rebuilt.</p>
+    <p>Search as a flow, both inside a section and across the whole site. Authorization and registration: forms and layout rebuilt.</p>
     <p>Lab tests. I prototyped and redesigned the section around navigation by test type. Finding and ordering the right test got simpler, and fewer people left the section without one.</p>
-    <p>Diagnostic imaging. The task was to make the types of imaging clear to a patient and answer the questions they arrive with, so they could either book at the centre they chose or ask for a preliminary consultation.</p>
+    <p>Diagnostic imaging. The task was to make the types of imaging clear to a patient and answer the questions they arrive with, so they could either book at the center they chose or ask for a preliminary consultation.</p>
     <p>Medications, which did not exist before. I prototyped and designed a marketplace for drugs where a patient searches by brand name, active substance or price, shaped around the fact that a consultation and a prescription come first. Both of those can also happen inside Tripment.</p>
     <p>Alongside the product I made landing pages, promo banners and emails for marketing campaigns.</p>
     ${scroller(COVER_DIAG,"diagnostic imaging — full page")}
@@ -538,7 +593,7 @@ const PAGES = {
     <h2>Process</h2>
     <p>I went through both apps and the design files I had inherited, wrote every UX weakness into one document, and we turned it into a backlog at a team meetup. The team ran two-week sprints and groomed weekly, so that list stayed alive instead of becoming a plan nobody opened.</p>
     <h2>What I designed</h2>
-    <p>A light redesign of the main screens that left the architecture alone: grids, rules for colour and typography, one icon style, spacing put in order. I moved the design from Sketch to Figma and built a component library covering light and dark themes on both platforms, then reworked the larger composite components so screens stopped contradicting each other.</p>
+    <p>A light redesign of the main screens that left the architecture alone: grids, rules for color and typography, one icon style, spacing put in order. I moved the design from Sketch to Figma and built a component library covering light and dark themes on both platforms, then reworked the larger composite components so screens stopped contradicting each other.</p>
     <p><b>Trash.</b> Deleted files, photos and videos land there first and can be restored or removed for good. I researched it, placed the section inside the app's architecture, and designed deletion, restore and permanent delete.</p>
     <p><b>Public links,</b> so someone could share an album, a folder or a single file. More constrained than it sounds, and the harder of the two. It shipped.</p>
     <p><b>Automatic albums.</b> I researched the feature, proposed how it should work, and prototyped three versions. There was one day before the team meetup, so the usability test was small: 9 people, three per prototype. It was enough to choose. I refined the winner and we launched on Android.</p>
@@ -567,7 +622,7 @@ const PAGES = {
     <h2>Moving the studio to Figma</h2>
     <p>This was still the Photoshop era. Figma's beta appeared at the end of 2016 and I started working in it straight away, then moved the other designers and each new project across one at a time. I also spoke at local design conferences through these years.</p>
     <h2>Why I left for product</h2>
-    <p>The studio ran on waterfall. A project was carried through to a finish everyone was satisfied with, and then the next one began. It is a clean way to work and it taught me a great deal, but it meant letting go of a product at its first version. That is what moved me towards product design: I wanted to keep developing something rather than hand it over and start again.</p>
+    <p>The studio ran on waterfall. A project was carried through to a finish everyone was satisfied with, and then the next one began. It is a clean way to work and it taught me a great deal, but it meant letting go of a product at its first version. That is what moved me toward product design: I wanted to keep developing something rather than hand it over and start again.</p>
     <div class="railed"><span class="rail-label">selected projects</span>${childList("nologo")}</div>`,
 
   stormwall:`
@@ -599,7 +654,7 @@ const PAGES = {
     <p>That changed how the work had to be held together. I broke the single Figma file into one per area, built a design system of universal components both of us could work from across the whole project, and kept it current myself. I wrote the backlog out several months ahead, and we ran to that plan for six months.</p>
     <h2>What I designed</h2>
     <p>The homepage and the public listings, with search and filtering on a map, and the detail page behind each listing. The submission flow, prototyped first and then built out as a form.</p>
-    <p>The section for ordering property records from the state register: the first part of the product we monetised, and the one that went through several rounds against how people actually used it.</p>
+    <p>The section for ordering property records from the state register: the first part of the product we monetized, and the one that went through several rounds against how people actually used it.</p>
     <p>The professional cabinet, section by section: personal data, profile settings, tariff selection, calendar, the inputs behind calculations.</p>
     <h2>Where it landed</h2>
     <p>Two designers working from one system instead of one designer working from one file, a backlog planned months out, and a product with its first paying section. No performance numbers were recorded on my side of this work.</p>`,
@@ -750,6 +805,7 @@ function resetMap(instant){
 let panning=false,sx=0,sy=0,moved=0,tapId=null;
 map.addEventListener("pointerdown",e=>{
   if(e.target.closest(".reset")) return;   // let the control get its own click
+  if(e.target.closest(".proto")) return;   // the prototype layer is not part of the map
   const el=e.target.closest(".card");
   tapId = el ? el.dataset.id : null;
   sx=e.clientX; sy=e.clientY; moved=0;
@@ -881,6 +937,7 @@ function render(id){
   if(id!=="home"&&id!==current&&window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"/"+id,title:(byId(id)||{}).title||id});
   if(current==="portfolio"&&id!=="portfolio") portfolioScroll=scrollPos();
   current=id;
+  if(id!=="referral"&&typeof closeProto==="function") closeProto();
   if(id==="home"){ stageEl.className="stage"; stageEl.innerHTML=HOME; setScrollPos(0); }
   else{
     stageEl.className="stage scrollable";
@@ -957,8 +1014,28 @@ function open(id){
   if(c&&!isCompact()) glideTo(c.cx,c.cy);
 }
 stageEl.addEventListener("click",e=>{
+  const pr=e.target.closest("[data-proto]");
+  if(pr){ if(!isCompact()){ e.preventDefault(); openProto(); } return; }   /* on phones the link opens a new tab */
   const b=e.target.closest("[data-go]"); if(b) open(b.dataset.go);
 });
+
+/* referral prototype: opens as a layer over the map, loaded on first open only */
+const protoEl=document.getElementById("proto");
+function openProto(){
+  if(!protoEl.querySelector("iframe")){
+    const f=document.createElement("iframe");
+    f.src=PROTO_SRC; f.title="Salmon Referral Program prototype";
+    protoEl.appendChild(f);
+  }
+  protoEl.classList.add("on"); protoEl.setAttribute("aria-hidden","false");
+  if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"/referral-prototype",title:"Referral prototype"});
+}
+function closeProto(){
+  if(!protoEl.classList.contains("on")) return false;
+  protoEl.classList.remove("on"); protoEl.setAttribute("aria-hidden","true");
+  return true;
+}
+document.getElementById("proto-close").onclick=closeProto;
 document.querySelectorAll("[data-nav]").forEach(b=>{
   b.onclick=()=>{
     const n=b.dataset.nav;
@@ -967,7 +1044,7 @@ document.querySelectorAll("[data-nav]").forEach(b=>{
     else render("portfolio");
   };
 });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") render("home"); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(closeProto()) return; render("home"); } });
 
 /* theme */
 const modeBtn=document.getElementById("mode");
