@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* theme from the portfolio site: ?theme=dark on load, then messages from the parent page when the theme is switched */
+(function(){var d=document.documentElement;var m=/[?&]theme=(dark|light)/.exec(location.search);if(m)d.setAttribute('data-theme',m[1]);
+addEventListener('message',function(e){if(e.data&&(e.data.theme==='dark'||e.data.theme==='light'))d.setAttribute('data-theme',e.data.theme);});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -889,6 +892,22 @@ body{background:#E5E3DE}
 .panel .seg label,.panel .seg.row3 label,.panel .flags label,.panel .pbtn,.panel .phint{border-radius:0}
 /* option labels and the restart button in lowercase, like the site's buttons */
 .panel .seg b,.panel .flags b,.panel .pbtn{text-transform:lowercase}
+/* dark theme of sankhip.design for everything around the phone; the mockup keeps its own colors */
+html[data-theme="dark"] body{background:#22201B}
+html[data-theme="dark"] .ptop h1,html[data-theme="dark"] .seg b,html[data-theme="dark"] .flags b{color:#E8E9E2}
+html[data-theme="dark"] .ptop p,html[data-theme="dark"] .panel,html[data-theme="dark"] .panel h2,html[data-theme="dark"] .seg span,html[data-theme="dark"] .pfoot{color:rgba(232,233,226,.8)}
+html[data-theme="dark"] .seg label,html[data-theme="dark"] .flags label{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .seg label:hover,html[data-theme="dark"] .flags label:hover{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .panel .seg.row3 label:has(input:checked){background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px #E0179A}
+html[data-theme="dark"] .panel .seg input{accent-color:#E0179A;color-scheme:dark}
+html[data-theme="dark"] .panel .pswitch{border-color:#E8E9E2}
+html[data-theme="dark"] .panel .pswitch::after{border-color:#E8E9E2}
+html[data-theme="dark"] .panel .pswitch:checked{border-color:#E0179A}
+html[data-theme="dark"] .panel .pswitch:checked::after{background:#E0179A;border-color:#E0179A}
+html[data-theme="dark"] .panel .phint{border-color:#514F4B;color:#E8E9E2}
+html[data-theme="dark"] .panel .phint svg path{fill:#E8E9E2}
+html[data-theme="dark"] .pbtn.primary{border-color:rgba(232,233,226,.8);color:#E8E9E2}
+html[data-theme="dark"] .pbtn.primary:hover{background:#E0179A;border-color:#E0179A;color:#E5E3DE}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

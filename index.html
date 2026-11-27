@@ -200,13 +200,13 @@ article .hint svg{flex:none;display:block}
 
 /* ── prototype layer over the map ───────────── */
 /* slides out from under the content panel on the right, and back under it on close */
-.proto{position:absolute;inset:0;z-index:10;background:#E5E3DE;visibility:hidden;cursor:auto;
+.proto{position:absolute;inset:0;z-index:10;background:var(--paper);visibility:hidden;cursor:auto;
   transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.61,.36,1),visibility 0s linear .6s}
 .proto.on{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .proto iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 /* sits on the same line as the menu: same top padding (40px), same type and hover */
 .proto-close{position:absolute;top:40px;right:40px;z-index:2;font-weight:500;line-height:16px;padding:4px 0;
-  color:#1B1C16;transition:color .15s ease}
+  color:var(--ink);transition:color .15s ease}
 .proto-close::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);opacity:0;transition:opacity .15s ease}
 .proto-close:hover{color:var(--accent)}
 .proto-close:hover::after{opacity:1}
@@ -1015,16 +1015,19 @@ function open(id){
 }
 stageEl.addEventListener("click",e=>{
   const pr=e.target.closest("[data-proto]");
-  if(pr){ if(!isCompact()){ e.preventDefault(); openProto(); } return; }   /* on phones the link opens a new tab */
+  if(pr){ if(!isCompact()){ e.preventDefault(); openProto(); } else pr.href=PROTO_SRC+"?theme="+curTheme(); return; }   /* on phones the link opens a new tab */
   const b=e.target.closest("[data-go]"); if(b) open(b.dataset.go);
 });
 
 /* referral prototype: opens as a layer over the map, loaded on first open only */
 const protoEl=document.getElementById("proto");
+const curTheme=()=>document.documentElement.dataset.theme==="dark"?"dark":"light";
+/* tell the prototype about theme switches; postMessage also works when the site is opened from disk */
+function syncProtoTheme(){ const f=protoEl.querySelector("iframe"); if(f&&f.contentWindow) f.contentWindow.postMessage({theme:curTheme()},"*"); }
 function openProto(){
   if(!protoEl.querySelector("iframe")){
     const f=document.createElement("iframe");
-    f.src=PROTO_SRC; f.title="Salmon Referral Program prototype";
+    f.src=PROTO_SRC+"?theme="+curTheme(); f.title="Salmon Referral Program prototype";
     protoEl.appendChild(f);
   }
   protoEl.classList.add("on"); protoEl.setAttribute("aria-hidden","false");
@@ -1060,6 +1063,7 @@ modeBtn.onclick=()=>{
   document.documentElement.dataset.theme=d?"light":"dark";
   paintIcon();
   syncThemeColor();
+  syncProtoTheme();
 };
 
 /* boot */
