@@ -877,6 +877,8 @@ function scrollPos(){ return isCompact() ? (document.documentElement.scrollTop||
 function setScrollPos(v){ if(isCompact()) window.scrollTo(0,v); else stageEl.scrollTop=v; }
 
 function render(id){
+  /* GoatCounter: page switches do not change the URL, so count each opened page as its own path */
+  if(id!=="home"&&id!==current&&window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"/"+id,title:(byId(id)||{}).title||id});
   if(current==="portfolio"&&id!=="portfolio") portfolioScroll=scrollPos();
   current=id;
   if(id==="home"){ stageEl.className="stage"; stageEl.innerHTML=HOME; setScrollPos(0); }
@@ -988,5 +990,6 @@ addEventListener("resize",()=>{ sizeCanvas(); fitBase(); });
 document.getElementById("z-fit").innerHTML=ICON_RESET;
 sizeCanvas(); paintIcon(); syncThemeColor(); render("home"); resetMap(true); draw();
 </script>
+<script data-goatcounter="https://sankhip.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
