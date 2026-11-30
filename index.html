@@ -16,6 +16,8 @@
   --ink-80:rgba(27,28,22,.8);
   --ink-24:rgba(27,28,22,.24);
   --accent:#A31170;     /* secondary — hover only */
+  --mark:#00735C;       /* green-teal — markers on highlighted cases */
+  --mark-ink:#E5E3DE;
   --edge:#B4B3AE;       /* every 1px line in the content panel */
   --slot:#B7B2A4;       /* image placeholder */
   --slot-alt:#CECAC0;
@@ -33,6 +35,8 @@
   --ink-80:rgba(232,233,226,.8);
   --ink-24:rgba(232,233,226,.24);
   --accent:#E0179A;
+  --mark:#00CFA5;
+  --mark-ink:#22201B;
   --edge:#514F4B;
   --slot:#3A362E;
   --slot-alt:#443F35;
@@ -122,7 +126,13 @@ article ul{margin:0 0 24px;padding:0;list-style:none}
 article li{position:relative;padding-left:18px;margin-bottom:8px;color:var(--ink-80)}
 article li::before{content:"—";position:absolute;left:0}
 article .note{color:var(--ink-80);border-left:1px solid var(--edge);padding-left:12px}
-.pageno{font-size:12px;color:var(--ink-80);margin:0 0 12px}
+.pageno{font-size:12px;color:var(--ink-80);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+button.badge{cursor:pointer;transition:opacity .15s ease}
+button.badge:hover{opacity:.8;animation:none}
+/* marker blinks once every 4 s: soft fade out and back, the rest of the cycle stays still */
+@keyframes badge-blink{0%,82%,100%{opacity:1}88%{opacity:.15}94%{opacity:1}}
+.badge{animation:badge-blink 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.badge{animation:none}}
 .meta{font-size:12px;color:var(--ink-80);margin:0 0 40px;text-transform:lowercase}
 .figures{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:1px;background:var(--edge);border:1px solid var(--edge);margin:32px 0}
 .fig{background:var(--paper);background-image:var(--noise-content);background-size:480px 480px;padding:14px}
@@ -232,6 +242,12 @@ article .hint svg{flex:none;display:block}
 .card:hover .title{color:var(--accent)}
 .card .row{display:flex;justify-content:space-between;width:100%;font-size:20px;line-height:normal;color:var(--ink-80);white-space:nowrap;gap:12px}
 .card .row .tag{overflow:hidden;text-overflow:ellipsis}
+/* marker for a highlighted case: solid blue-green label, square, lowercase like the other service lines */
+.badge{display:inline-block;flex:none;background:var(--mark);color:var(--mark-ink);font-weight:500;font-size:10px;line-height:16px;letter-spacing:.1em;padding:0 6px;
+  text-transform:uppercase;white-space:nowrap}
+.card .row .badge{font-size:14px;line-height:20px;padding:2px 8px;align-self:center}
+.list .lrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.list .t{display:block}
 .card .title{font-family:var(--display);font-weight:400;font-size:40px;line-height:40px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);width:100%}
 .card .img{background:var(--slot);height:334px;width:100%;overflow:hidden;border-radius:0}
 .card .img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
@@ -310,7 +326,7 @@ const CARDS = [
   { id:"inhouse",   n:"01-01", tag:"fintech",        title:"Salmon In-house Projects", cx:345,   cy:-556,  rot:2.25,  w:560, parent:"salmon", img:"inhouse", ratio:"1080/800" },
   { id:"agent",     n:"01-02", tag:"fintech",        title:"Salmon Agent App",         cx:654,   cy:323,   rot:-3,   w:560, parent:"salmon", img:"agent", ratio:"1080/800" },
   { id:"portal",    n:"01-03", tag:"fintech",        title:"Salmon Merchant Portal",   cx:-255,  cy:620,   rot:3.75,  w:560, parent:"salmon", img:"portal", ratio:"1080/800" },
-  { id:"referral",  n:"01-04", tag:"fintech",        title:"Salmon Referral Program",  cx:-675,  cy:-397,  rot:-1.75, w:560, parent:"salmon", img:"referral", ratio:"1080/800" },
+  { id:"referral",  n:"01-04", tag:"fintech", badge:"live prototype",        title:"Salmon Referral Program",  cx:-675,  cy:-397,  rot:-1.75, w:560, parent:"salmon", img:"referral", ratio:"1080/800" },
 
   { id:"kalda",     n:"02",    tag:"wellbeing",      title:"Kalda App",                cx:1359,  cy:-400,  rot:2.75,  w:560, img:"kalda", ratio:"1080/800" },
   { id:"talentum",  n:"03",    tag:"web3",           title:"Talentum Web3 Platform",   cx:-395,  cy:-1109, rot:-4,   w:560, img:"talentum", ratio:"1080/800" },
@@ -715,7 +731,7 @@ CARDS.forEach(c=>{
   const media = c.noImage ? "" :
     c.img ? `<span class="img" style="aspect-ratio:${c.ratio};height:auto"><img src="${IMAGES[c.img]}" alt="" draggable="false" loading="lazy" decoding="async"></span>`
           : `<span class="img"></span>`;
-  b.innerHTML=`<span class="row"><span class="tag">${c.tag}</span><span>${c.n}</span></span>`+
+  b.innerHTML=`<span class="row"><span class="tag">${c.n} / ${c.tag}</span>${c.badge?`<span class="badge">${c.badge}</span>`:""}</span>`+
               `<span class="title">${c.title}</span>`+media;
   world.appendChild(b); c.el=b;
 });
@@ -756,7 +772,8 @@ CARDS.forEach(c=>{
 });
 
 /* ── view: pan, zoom in 3 steps each way, reset ─────────────── */
-let BASE=.5;
+const CARD_SCALE=1.21;  /* map cards 21% larger (two +10% steps) than the original fit, content and spacing scale together */
+let BASE=.5*CARD_SCALE;
 function applyView(){ world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`; }
 function centerOn(wx,wy){ view.x=map.clientWidth/2-wx*view.s; view.y=map.clientHeight/2-wy*view.s; applyView(); }
 
@@ -793,7 +810,7 @@ function fitBase(){
   });
   const pad=80;
   const fit=Math.min((map.clientWidth-pad)/(maxX-minX),(map.clientHeight-pad)/(maxY-minY));
-  BASE=Math.min(.55,Math.max(.4,fit*2.2));
+  BASE=Math.min(.55,Math.max(.4,fit*2.2))*CARD_SCALE;
 }
 function resetMap(instant){
   CARDS.forEach(c=>{ c.cx=c.cx0; c.cy=c.cy0; c.ox=0; c.oy=0; c.sc=1; });
@@ -907,7 +924,7 @@ function portfolioList(){
   return `<h1>Portfolio</h1><div class="list">`+
     CARDS.filter(c=>c.id!=="home"&&c.id!=="contact").map(c=>
       `<button data-go="${c.id}" class="${c.parent?"sub":""}">`+
-      `<span class="n">${c.n} / ${c.tag}</span><br><span class="t">${c.title}</span></button>`).join("")+
+      `<span class="lrow"><span class="n">${c.n} / ${c.tag}</span>${c.badge?`<span class="badge">${c.badge}</span>`:""}</span><span class="t">${c.title}</span></button>`).join("")+
     `</div>`;
 }
 
@@ -942,7 +959,7 @@ function render(id){
   else{
     stageEl.className="stage scrollable";
     const c=byId(id);
-    const eyebrow=c?`<p class="pageno">${c.n} / ${c.tag}</p>`:"";
+    const eyebrow=c?`<p class="pageno"><span>${c.n} / ${c.tag}</span>${c.badge?`<button type="button" class="badge" data-jump-proto aria-label="Scroll to the prototype">${c.badge}</button>`:""}</p>`:"";
     const caseNav=CASE_ORDER.includes(id)?caseNavHTML(id):"";
     stageEl.innerHTML="<article>"+(id==="portfolio"?portfolioList():eyebrow+(PAGES[id]||"")+caseNav)+"</article>";
     if(CASE_SKILLS[id]){
@@ -1014,6 +1031,15 @@ function open(id){
   if(c&&!isCompact()) glideTo(c.cx,c.cy);
 }
 stageEl.addEventListener("click",e=>{
+  if(e.target.closest("[data-jump-proto]")){   /* case-page marker: scroll to the prototype preview */
+    const t=stageEl.querySelector("[data-proto]"); if(!t) return;
+    const lead=t.previousElementSibling&&t.previousElementSibling.tagName==="P"?t.previousElementSibling:t;   /* keep the invitation line in view */
+    const top=isCompact()
+      ? lead.getBoundingClientRect().top+scrollPos()-96
+      : lead.getBoundingClientRect().top-stageEl.getBoundingClientRect().top+stageEl.scrollTop-80;
+    (isCompact()?window:stageEl).scrollTo({top:Math.max(0,top),behavior:reduce?"auto":"smooth"});
+    return;
+  }
   const pr=e.target.closest("[data-proto]");
   if(pr){ if(!isCompact()){ e.preventDefault(); openProto(); } else pr.href=PROTO_SRC+"?theme="+curTheme(); return; }   /* on phones the link opens a new tab */
   const b=e.target.closest("[data-go]"); if(b) open(b.dataset.go);
